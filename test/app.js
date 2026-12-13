@@ -971,9 +971,9 @@ if (typeof window !== 'undefined') {
       for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
       // sea: grid cell → point; cell: the same, with land cells next to the coast borrowing the nearest sea value (so the colour runs up to the shore)
       const sea = new Int32Array(g.rows * g.cols).fill(-1); m.pts.forEach(([r, c], p) => { sea[r * g.cols + c] = p; });
-      const cell = Int32Array.from(sea);
+      const cell = Int32Array.from(sea); (m.skip || []).forEach(([r, c]) => { cell[r * g.cols + c] = -2; }); // -2: other sea (Caribbean), left blank
       for (let r = 0; r < g.rows; r++) for (let c = 0; c < g.cols; c++) {
-        if (sea[r * g.cols + c] >= 0) continue; let best = -1, bd = 9;
+        if (cell[r * g.cols + c] !== -1) continue; let best = -1, bd = 9;
         for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) { const rr = r + dr, cc = c + dc, d = dr * dr + dc * dc;
           if (rr >= 0 && cc >= 0 && rr < g.rows && cc < g.cols && sea[rr * g.cols + cc] >= 0 && d < bd) { bd = d; best = sea[rr * g.cols + cc]; } }
         cell[r * g.cols + c] = best;
@@ -1024,7 +1024,7 @@ if (typeof window !== 'undefined') {
     if (!st.map.view) st.map.view = { lon: -85.3, lat: 9.3, k: W / 8 };
     mClamp(W);
     const cx = cv.getContext('2d'), X = mXf(cv), g = mp.data.grid, s = g.step, f = st.map.frame;
-    cx.setTransform(1, 0, 0, 1, 0, 0); cx.fillStyle = '#081430'; cx.fillRect(0, 0, cv.width, cv.height);
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.fillStyle = '#161c28'; cx.fillRect(0, 0, cv.width, cv.height);
     cx.setTransform(X.sx, 0, 0, X.sy, X.ex, X.ey);
     cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high';
     cx.drawImage(heatCanvas(f), g.lon0 - s / 2, -(g.lat0 + (g.rows - 1) * s) - s / 2, g.cols * s, g.rows * s);

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Swell map data for the surf report apps.
 
-Reads grid.json (sea points on a 0.5 degree grid off Central America), asks Open-Meteo Marine for the
+Reads grid.json (Pacific sea points on a 0.5 degree grid off Central America; Caribbean cells listed in skip), asks Open-Meteo Marine for the
 primary swell at every point, and writes site/map.json: 7 days in 3-hour steps, packed as bytes.
 
 Byte layout, per frame, three blocks of len(pts) bytes each:
@@ -53,7 +53,7 @@ for k in idx:
 
 os.makedirs('site', exist_ok=True)
 out = {'updated': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), 't0': T[idx[0]], 'stepH': STEP_H, 'frames': len(idx),
-       'grid': {k: G[k] for k in ('lat0', 'lon0', 'step', 'rows', 'cols')}, 'pts': G['pts'],
+       'grid': {k: G[k] for k in ('lat0', 'lon0', 'step', 'rows', 'cols')}, 'pts': G['pts'], 'skip': G.get('skip', []),
        'data': base64.b64encode(bytes(buf)).decode()}
 json.dump(out, open('site/map.json', 'w'), separators=(',', ':'))
 print('points', n, 'frames', len(idx), 'from', T[idx[0]], 'bytes', os.path.getsize('site/map.json'))
