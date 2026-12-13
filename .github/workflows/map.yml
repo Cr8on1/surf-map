@@ -32,7 +32,6 @@ jobs:
       - name: Add the static files
         run: |
           cp land.json basin_land.json index.html site/
-          if [ -d test ]; then cp -r test site/; fi   # temporary preview of the app's Map tab
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
