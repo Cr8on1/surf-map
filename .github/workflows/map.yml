@@ -18,11 +18,20 @@ jobs:
       name: github-pages
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch the swell grid from Open-Meteo
-        run: python3 fetch.py
+      - name: Fetch the Central America swell grid from Open-Meteo
+        run: python3 fetch.py grid.json site/map.json 3
+      # The whole-Pacific grid only twice a day (00 and 12 UTC runs, or by hand); other runs carry the last one over.
+      - name: Whole-Pacific swell grid
+        run: |
+          H=$(date -u +%H)
+          if [ "${{ github.event_name }}" != "schedule" ] || [ "$H" -lt 6 ] || { [ "$H" -ge 12 ] && [ "$H" -lt 18 ]; }; then
+            python3 fetch.py basin_grid.json site/basin.json 6 || curl -sfL -o site/basin.json https://cr8on1.github.io/surf-map/basin.json || true
+          else
+            curl -sfL -o site/basin.json https://cr8on1.github.io/surf-map/basin.json || python3 fetch.py basin_grid.json site/basin.json 6 || true
+          fi
       - name: Add the static files
         run: |
-          cp land.json index.html site/
+          cp land.json basin_land.json index.html site/
           if [ -d test ]; then cp -r test site/; fi   # temporary preview of the app's Map tab
       - uses: actions/upload-pages-artifact@v3
         with:
