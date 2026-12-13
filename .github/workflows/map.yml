@@ -21,7 +21,9 @@ jobs:
       - name: Fetch the swell grid from Open-Meteo
         run: python3 fetch.py
       - name: Add the static files
-        run: cp land.json index.html site/
+        run: |
+          cp land.json index.html site/
+          if [ -d test ]; then cp -r test site/; fi   # temporary preview of the app's Map tab
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

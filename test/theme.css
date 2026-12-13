@@ -1,0 +1,61 @@
+/* School of the World theme, after schooloftheworld.org: sand background, teal and sky blues, a sunset header like their
+   sunset surf photos, hand-lettered Amatic SC headings over Josefin Slab text. Header logo: the school's white logo (logo.png); app icons: icon.png. Rating colors stay the core's, same as every brand. */
+@font-face{font-family:"Amatic SC";font-weight:700;font-display:swap;src:url(fonts/amatic-sc-700.woff2) format("woff2")}
+@font-face{font-family:"Josefin Slab";font-weight:400;font-display:swap;src:url(fonts/josefin-slab-400.woff2) format("woff2")}
+@font-face{font-family:"Josefin Slab";font-weight:600 800;font-display:swap;src:url(fonts/josefin-slab-700.woff2) format("woff2")}
+:root{--bg:light-dark(#fcf8f1,#10222a);--card:light-dark(#ffffff,#16313b);--ink:light-dark(#222222,#f3eee6);--mute:light-dark(#6e6a63,#a9bcc1);--line:light-dark(#ebe2d3,#26444f);
+  --accent:light-dark(#2f7f91,#6ec1e4);--accent2:#ef7f57;--on-accent:#ffffff;--teal:#2f7f91;--sky:#6ec1e4;--coral:#ef7f57;--dusk:#4f3f78;
+  --hdr-bg:linear-gradient(115deg,#4f3f78 0%,#8c5a8e 52%,#ef7f57 100%);--hdr-ink:#ffffff;--hero-bg:linear-gradient(160deg,#2f7f91 0%,#4b9db3 60%,#4f9fcf 100%);--hero-ink:#ffffff;
+  --book-bg:linear-gradient(150deg,#4f3f78 0%,#6a4f8c 100%);--book-ink:#ffffff;
+  --head:"Amatic SC","Josefin Slab",system-ui,sans-serif;--body:"Josefin Slab",Georgia,serif}
+body{font-size:17px;line-height:1.5}
+h1,h2,h3{letter-spacing:.02em}
+
+/* Header: sunset gradient, the badge leads; language and units are small, quiet switches (40px tap areas). */
+header{border-bottom:3px solid var(--coral)}
+header h1{font-size:40px;white-space:nowrap;line-height:.9}
+header .tt span{font-size:15px;white-space:nowrap;opacity:.92;margin-top:2px}
+header .logo{width:110px;height:66px}header .logo img{width:100%;height:100%;display:block;object-fit:contain}
+header .togs{flex-direction:column;gap:8px;align-self:center}
+header .tog{border-color:rgba(255,255,255,.45);overflow:visible}
+header .tog button{position:relative;min-height:26px;padding:0 7px;font-family:system-ui,Roboto,sans-serif;font-size:11px;letter-spacing:.04em;color:rgba(255,255,255,.78);border-radius:999px}
+header .tog button[aria-pressed=true]{background:rgba(255,255,255,.24);color:#fff}
+header .tog button::after{content:"";position:absolute;left:0;right:0;top:-10px;bottom:-4px}
+header .tog + .tog button::after{top:-4px;bottom:-10px}
+@media (max-width:374px){header .logo{width:96px;height:58px}header h1{font-size:36px}}
+
+/* Section titles: hand-lettered, teal, with a thin wave line. */
+.sec{font-size:36px;color:var(--accent);border-left:0;padding-left:0;margin:26px 0 6px;display:flex;align-items:center;gap:10px}
+.sec::after{content:"";flex:1;height:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10'%3E%3Cpath d='M0 5 Q5 1 10 5 T20 5 T30 5 T40 5' fill='none' stroke='%2352a5b8' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x center}
+h3.sec{font-size:28px!important;color:var(--mute)}
+
+/* Report cards: teal sea with a low sun and line-drawn swells. */
+.hero{border-radius:18px}
+.hero::before{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#ffd6a0 0 24%,#ffd6a055 25%,transparent 62%);opacity:.85}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;opacity:.7;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 80' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.5'%3E%3Cpath d='M0 20 Q25 8 50 20 T100 20 T150 20 T200 20 T250 20 T300 20 T350 20 T400 20' opacity='.3'/%3E%3Cpath d='M0 38 Q25 26 50 38 T100 38 T150 38 T200 38 T250 38 T300 38 T350 38 T400 38' opacity='.5'/%3E%3Cpath d='M0 56 Q25 44 50 56 T100 56 T150 56 T200 56 T250 56 T300 56 T350 56 T400 56' opacity='.75'/%3E%3C/g%3E%3C/svg%3E") no-repeat bottom/100% 100%}
+.hero h2{font-size:48px}
+.hero .big small{font-size:22px}
+.hero .row b{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
+.hero .lvltag{color:#ffd6a0}
+
+/* Hand lettering for names and labels that are big enough to read in it. */
+.list .nm{font-family:var(--head);font-size:30px;font-weight:700;line-height:1}
+.ann .tag{font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:13px;color:var(--accent)}
+.ann h3{font-family:var(--body);letter-spacing:0;font-weight:700}
+.back{font-family:var(--head);font-size:28px;font-weight:700}
+.board h3{font-size:42px}
+.nogo h3{font-size:36px}
+.days .d>span:first-child{font-weight:700}
+.btn.pri{font-family:var(--head);font-weight:700;font-size:26px;letter-spacing:.04em;padding-top:2px;background:var(--teal);color:#fff;border-color:var(--teal)}
+.nogo .btn.pri{background:var(--coral);border-color:var(--coral)}
+
+/* School card on the News tab: dusk purple, lesson call-to-action in coral. */
+.book{border-top:4px solid var(--coral)}
+.book h3{font-size:42px}
+.book::after{content:"";position:absolute;right:-30px;bottom:-30px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,#ef7f5766 0 30%,transparent 65%)}
+.book .btn.pri{background:var(--coral);color:#fff;border-color:var(--coral)}
+.book .tel{font-family:var(--head);font-weight:700;font-size:48px;letter-spacing:.04em;color:#ffd6a0}.book .tel small{font-family:var(--body);letter-spacing:0;color:#fff;font-size:15px}
+.book p{font-size:17px}
+
+nav.tabs{border-top:3px solid var(--coral)}
+nav.tabs a span{font-family:var(--head);font-size:22px;font-weight:700;letter-spacing:.03em}
