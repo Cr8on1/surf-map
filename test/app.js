@@ -107,7 +107,7 @@ const VSG = (() => {
 
   const T = {
     en: { app:'Surf Report', sub:'Costa Rica Pacific',  tSpots:'Surf', tMap:'Map', tQuiver:'My quiver', tNews:'News',
-      map:{title:'Swell map', note:'Colour is the main swell’s height out at sea; arrows show which way it’s heading. Pins are each break’s rating at that time. Drag to move, pinch to zoom: right in to one beach, or out to the whole Pacific to see where a swell starts.', upd:'Updated', noData:'The swell map isn’t available right now. Check your connection and try again.', tap:'Tap a break or the water for details.', open:'Open report', swell:'Swell', play:'Play', pause:'Pause', time:'Forecast time', now:'now', zin:'Zoom in', zout:'Zoom out', nr:'Not rated for this time', osm:'Coastline: GSHHG (Wessel & Smith) and Natural Earth.'}, yours:'Your breaks', all:'All Pacific breaks',
+      map:{title:'Swell map', note:'Colour is the main swell’s height out at sea; arrows show which way it’s heading. Pins are each break’s rating at that time. Drag to move, pinch to zoom: right in to one beach, or out to the whole Pacific to see where a swell starts.', upd:'Updated', noData:'The swell map isn’t available right now. Check your connection and try again.', tap:'Tap a break or the water for details.', open:'Open report', swell:'Swell', play:'Play', pause:'Pause', time:'Forecast time', now:'now', zin:'Zoom in', zout:'Zoom out', nr:'Not rated for this time', show:'Show', size:'Size', period:'Period', noteP:'Colour is the main swell’s period, the seconds between waves. Long-period groundswell (bright) is easy to follow as it travels out from the storm that made it; press play to watch a pulse move across the ocean.', osm:'Coastline: GSHHG (Wessel & Smith) and Natural Earth.'}, yours:'Your breaks', all:'All Pacific breaks',
       rate:['Flat','Poor','Fair','Good','Epic'], ws:{glassy:'Glassy',off:'Offshore','xoff':'Cross-offshore',cross:'Cross-shore','xon':'Cross-onshore',on:'Onshore'},
       tide:'Tide', rising:'rising', falling:'falling', low:'Low', high:'High', mid:'Mid', water:'Water', wind:'Wind', period:'Period', swell:'Swell',
       primary:'Primary swell', secondary:'Secondary swell', windsea:'Wind waves', next48:'Next 48 hours', week:'7 days', dayTap:'Tap a day for the full report.', hiT:'high', bestAt:'Best around', sessT:'Best sessions (on the tide)', tidesDay:'Tides', tideToday:'Tide', sun:'Sun',
@@ -138,7 +138,7 @@ const VSG = (() => {
       attr:'Forecast: Open-Meteo.com (CC BY 4.0). Surf height is estimated from offshore swell; tides are modelled, not from a tide table. Always check the water yourself.',
       noTide:'No tide data for this spot.', sunrise:'Sunrise', sunset:'Sunset', fav:'Add to your breaks', unfav:'Remove from your breaks', now:'Now', today:'Today', yesterday:'Yesterday' },
     es: { app:'Reporte de Surf', sub:'Pacífico de Costa Rica',  tSpots:'Surf', tMap:'Mapa', tQuiver:'Mis tablas', tNews:'Noticias',
-      map:{title:'Mapa de swell', note:'El color es la altura del swell principal mar adentro; las flechas muestran hacia dónde va. Los pines son la calificación de cada playa a esa hora. Arrastrá para moverte y pellizcá para acercar: hasta una sola playa, o alejate a todo el Pacífico para ver dónde nace un swell.', upd:'Actualizado', noData:'El mapa de swell no está disponible ahora. Revisá tu conexión e intentá de nuevo.', tap:'Tocá una playa o el mar para ver detalles.', open:'Ver reporte', swell:'Swell', play:'Reproducir', pause:'Pausa', time:'Hora del pronóstico', now:'ahora', zin:'Acercar', zout:'Alejar', nr:'Sin calificación para esta hora', osm:'Costa: GSHHG (Wessel y Smith) y Natural Earth.'}, yours:'Tus playas', all:'Todo el Pacífico',
+      map:{title:'Mapa de swell', note:'El color es la altura del swell principal mar adentro; las flechas muestran hacia dónde va. Los pines son la calificación de cada playa a esa hora. Arrastrá para moverte y pellizcá para acercar: hasta una sola playa, o alejate a todo el Pacífico para ver dónde nace un swell.', upd:'Actualizado', noData:'El mapa de swell no está disponible ahora. Revisá tu conexión e intentá de nuevo.', tap:'Tocá una playa o el mar para ver detalles.', open:'Ver reporte', swell:'Swell', play:'Reproducir', pause:'Pausa', time:'Hora del pronóstico', now:'ahora', zin:'Acercar', zout:'Alejar', nr:'Sin calificación para esta hora', show:'Mostrar', size:'Tamaño', period:'Período', noteP:'El color es el período del swell principal, los segundos entre olas. El swell de fondo de período largo (claro) se sigue fácil mientras viaja desde la tormenta que lo formó; tocá play para ver un pulso cruzar el océano.', osm:'Costa: GSHHG (Wessel y Smith) y Natural Earth.'}, yours:'Tus playas', all:'Todo el Pacífico',
       rate:['Plano','Malo','Regular','Bueno','Épico'], ws:{glassy:'Cristalino',off:'Offshore','xoff':'Cruzado offshore',cross:'Cruzado','xon':'Cruzado onshore',on:'Onshore'},
       tide:'Marea', rising:'subiendo', falling:'bajando', low:'Baja', high:'Alta', mid:'Media', water:'Agua', wind:'Viento', period:'Período', swell:'Swell',
       primary:'Swell principal', secondary:'Swell secundario', windsea:'Mar de viento', next48:'Próximas 48 horas', week:'7 días', dayTap:'Toca un día para ver el reporte completo.', hiT:'máx.', bestAt:'Mejor alrededor de', sessT:'Mejores sesiones (con la marea)', tidesDay:'Mareas', tideToday:'Marea', sun:'Sol',
@@ -966,7 +966,8 @@ if (typeof window !== 'undefined') {
   const ATL = new Path2D(); [[-100, 62], [-100, 19.5], [-96.5, 18.5], [-94.5, 17], [-91.5, 16], [-89, 14.7], [-87.3, 13.9], [-86.2, 12.5], [-85.4, 11.3], [-84.3, 10.3], [-83.4, 9.6],
     [-82.3, 8.95], [-80.8, 8.75], [-79.7, 9.25], [-78.5, 9.3], [-77.2, 8.3], [-76, 7.6], [-74, 6], [-60, 6], [-60, 62]].forEach(([x, y], i) => i ? ATL.lineTo(x, -y) : ATL.moveTo(x, -y)); ATL.closePath();
   const mp = { R: null, B: null, at: 0, busy: false, err: false, bBusy: false, bTried: 0 };
-  st.map = { frame: null, view: null, play: false, sel: null };
+  st.map = { frame: null, view: null, play: false, sel: null, layer: store.get('mlayer', 'h') }; // layer: h = swell size, p = swell period
+  const mScale = v => st.map.layer === 'p' ? (v.per == null ? null : (v.per - 6) / 14 * 15) : v.h * FT; // both on the palette's 0–15 range (period 6–20 s)
   const mpal = ft => { if (ft <= MPAL[0][0]) return MPAL[0][1]; for (let i = 1; i < MPAL.length; i++) if (ft <= MPAL[i][0]) { const [a, A] = MPAL[i - 1], [b, B] = MPAL[i], u = (ft - a) / (b - a); return A.map((v, k) => Math.round(v + (B[k] - v) * u)); } return MPAL[MPAL.length - 1][1]; };
   const mMs = s => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10), +s.slice(11, 13));
   const ringsPath = rings => { const P = new Path2D(); rings.forEach(r => { r.forEach(([x, y], i) => i ? P.lineTo(x, -y) : P.moveTo(x, -y)); P.closePath(); }); return P; };
@@ -1009,15 +1010,15 @@ if (typeof window !== 'undefined') {
     mp.bBusy = false;
   }
   function heatCanvas(L, k) {
-    if (L.hk === k) return L.hc;
+    const key = k + st.map.layer; if (L.hk === key) return L.hc;
     const g = L.g, cv = L.hc || (L.hc = document.createElement('canvas')); cv.width = g.cols; cv.height = g.rows;
     const cx = cv.getContext('2d'), im = cx.createImageData(g.cols, g.rows);
     for (let r = 0; r < g.rows; r++) for (let c = 0; c < g.cols; c++) {
-      const p = L.cell[r * g.cols + c]; if (p < 0) continue; const v = mVal(L, k, p); if (!v) continue;
-      const [R, G, B] = mpal(v.h * FT), o = ((g.rows - 1 - r) * g.cols + c) * 4;
+      const p = L.cell[r * g.cols + c]; if (p < 0) continue; const v = mVal(L, k, p); if (!v) continue; const sc = mScale(v); if (sc == null) continue;
+      const [R, G, B] = mpal(sc), o = ((g.rows - 1 - r) * g.cols + c) * 4;
       im.data[o] = R; im.data[o + 1] = G; im.data[o + 2] = B; im.data[o + 3] = 255;
     }
-    cx.putImageData(im, 0, 0); L.hk = k; return cv;
+    cx.putImageData(im, 0, 0); L.hk = key; return cv;
   }
   // View: centre lon/lat and k = screen px per degree of latitude (longitude shrunk by cos 9.5°, a flat map centred on Costa Rica).
   const kFit = (W, box) => W / ((box[2] - box[0]) * MCS);
@@ -1149,18 +1150,20 @@ if (typeof window !== 'undefined') {
     if (!mp.R) return `<h2 class="sec">${esc(M.title)}</h2><div class="card"><p class="note">${esc(mp.err ? M.noData : L.loading)}</p></div>`;
     const days = [...new Set(mp.times.map(x => x.slice(0, 10)))], u = new Date(mp.R.m.updated.replace('Z', ':00Z'));
     const upd = isNaN(u) ? '' : `${new Intl.DateTimeFormat(st.lang, { timeZone: 'America/Costa_Rica', weekday: 'short' }).format(u)} ${t12(+new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Costa_Rica', hour: '2-digit', hourCycle: 'h23' }).format(u) * 60 + u.getUTCMinutes())}`;
-    const ticks = st.units === 'm' ? [0, 1, 2, 3, 4] : [0, 3, 6, 9, 12, 15];
+    const per = st.map.layer === 'p', ticks = per ? [6, 9, 12, 15, 18, 20] : st.units === 'm' ? [0, 1, 2, 3, 4] : [0, 3, 6, 9, 12, 15];
+    const tpos = v => Math.min(100, (per ? (v - 6) / 14 * 15 : st.units === 'm' ? v * FT : v) / 15 * 100).toFixed(1);
     const grad = MPAL.map(([v, c]) => `rgb(${c.join(',')}) ${(v / 15 * 100).toFixed(0)}%`).join(',');
     return `<h2 class="sec">${esc(M.title)}</h2>
       <div class="mapwrap"><canvas id="mapc" role="img" aria-label="${esc(M.title)}"></canvas>
+        <div class="mlay" role="group" aria-label="${esc(M.show)}"><button id="mlay-h" aria-pressed="${!per}">${esc(M.size)}</button><button id="mlay-p" aria-pressed="${per}">${esc(M.period)}</button></div>
         <div class="mzoom"><button id="mzin" aria-label="${esc(M.zin)}">+</button><button id="mzout" aria-label="${esc(M.zout)}">−</button></div>
-        <div class="mleg"><div class="mbar" style="background:linear-gradient(90deg,${grad})"></div><div class="mtk">${ticks.map(v => `<span style="left:${Math.min(100, (st.units === 'm' ? v * FT : v) / 15 * 100).toFixed(1)}%">${v}${v === ticks[ticks.length - 1] ? '+' : ''}</span>`).join('')}</div><div class="mu">${esc(M.swell)} · ${hu()}</div></div></div>
+        <div class="mleg"><div class="mbar" style="background:linear-gradient(90deg,${grad})"></div><div class="mtk">${ticks.map(v => `<span style="left:${tpos(v)}%">${v}${v === ticks[ticks.length - 1] ? '+' : ''}</span>`).join('')}</div><div class="mu">${per ? `${esc(M.period)} · s` : `${esc(M.swell)} · ${hu()}`}</div></div></div>
       <div class="mctl"><button id="mplay" class="btn" aria-label="${esc(st.map.play ? M.pause : M.play)}">${st.map.play ? '❚❚' : '▶'}</button>
         <div class="mslide"><div class="mwhen" id="mwhen">${mWhen(st.map.frame)}</div>
           <input type="range" id="mtime" min="0" max="${mp.times.length - 1}" step="1" value="${st.map.frame}" aria-label="${esc(M.time)}">
           <div class="mdays">${days.map(d => `<span>${esc(dayName(d))}</span>`).join('')}</div></div></div>
       <div class="card minfo" id="mapinfo">${mapInfo()}</div>
-      <p class="note">${esc(M.note)}${upd ? ` ${esc(M.upd)} ${esc(upd)}.` : ''} ${esc(M.osm)}</p>`;
+      <p class="note">${esc(per ? M.noteP : M.note)}${upd ? ` ${esc(M.upd)} ${esc(upd)}.` : ''} ${esc(M.osm)}</p>`;
   }
   function mapFrame(f) {
     st.map.frame = Math.max(0, Math.min(mp.times.length - 1, f));
@@ -1231,6 +1234,7 @@ if (typeof window !== 'undefined') {
       else { const i = $('#shurl'); i.focus(); i.select(); try { document.execCommand('copy'); done(); } catch (_) {} } return; }
     if (b.id === 'shsend') { navigator.share({ title: document.title, url: TH.share }).catch(() => {}); return; }
     if (b.id === 'mplay') { mapPlay(!st.map.play); return; }
+    if (b.id === 'mlay-h' || b.id === 'mlay-p') { st.map.layer = b.id.slice(-1); store.set('mlayer', st.map.layer); render(); return; }
     if (b.id === 'mzin' || b.id === 'mzout') { mapZoom(b.id === 'mzin' ? 1.6 : 1 / 1.6); return; }
     if (b.id === 'l-en' || b.id === 'l-es') { st.lang = b.id.slice(2); store.set('lang', st.lang); render(); }
     else if (b.id === 'u-ft' || b.id === 'u-m') { st.units = b.id.slice(2); store.set('units', st.units); render(); }
