@@ -1,0 +1,38 @@
+name: Update swell map
+on:
+  schedule:
+    - cron: '23 */6 * * *'   # every 6 hours, after the marine models update
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: map
+  cancel-in-progress: false
+jobs:
+  map:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the swell grid from Open-Meteo
+        run: python3 fetch.py
+      - name: Add the static files
+        run: cp land.json index.html site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+      # GitHub pauses schedules in repos with no commits for 60 days; a one-line note on the 1st of each month keeps it running.
+      - name: Monthly keep-alive
+        if: github.event_name == 'schedule'
+        run: |
+          if [ "$(date -u +%d)" = "01" ] && [ "$(date -u +%H)" -lt 6 ]; then
+            date -u +%Y-%m-%d > keepalive.txt
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add keepalive.txt && git commit -m "Keep the schedule alive" && git push
+          fi
