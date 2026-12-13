@@ -978,6 +978,9 @@ if (typeof window !== 'undefined') {
           if (rr >= 0 && cc >= 0 && rr < g.rows && cc < g.cols && sea[rr * g.cols + cc] >= 0 && d < bd) { bd = d; best = sea[rr * g.cols + cc]; } }
         cell[r * g.cols + c] = best;
       }
+      // keep borrowed colour off the Caribbean side: no fill on land cells that touch a skipped cell
+      for (let r = 0; r < g.rows; r++) for (let c = 0; c < g.cols; c++) { const i = r * g.cols + c; if (sea[i] >= 0 || cell[i] < 0) continue;
+        for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { const rr = r + dr, cc = c + dc; if (rr >= 0 && cc >= 0 && rr < g.rows && cc < g.cols && cell[rr * g.cols + cc] === -2) cell[i] = -1; } }
       const ring = (P, pts) => pts.forEach(([x, y], i) => i ? P.lineTo(x, -y) : P.moveTo(x, -y));
       const landP = new Path2D(); land.land.forEach(r => { ring(landP, r); landP.closePath(); });
       const bordP = new Path2D(); land.borders.forEach(l => ring(bordP, l));
