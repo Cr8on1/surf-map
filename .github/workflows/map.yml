@@ -35,7 +35,15 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+      # GitHub sometimes can't find the artifact it just uploaded ("No artifacts named github-pages"). Try once more after a minute.
       - uses: actions/deploy-pages@v4
+        id: deploy
+        continue-on-error: true
+      - name: Wait before retrying the deploy
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 60
+      - uses: actions/deploy-pages@v4
+        if: steps.deploy.outcome == 'failure'
       # GitHub pauses schedules in repos with no commits for 60 days; a one-line note on the 1st of each month keeps it running.
       - name: Monthly keep-alive
         if: github.event_name == 'schedule'
